@@ -25,7 +25,7 @@
 - `git add` is allowed (used to stage changes for user review). Do not stage files likely to contain secrets (`.env`, `credentials.*`, `*.pem`, etc.).
 - Commit and push only when the task calls for it. The shared command hook enforces the gate: every command that creates a commit (`git commit`, `merge`, `cherry-pick`, `revert`, `rebase`, `am`, a merging `git pull` - `git pull --ff-only` is exempt) needs `COMMIT_AUTHORISED`; `git push` needs `PUSH_AUTHORISED`; `gh pr merge` needs both. A denied command's reason names the variable - the user sets it in their session; never set it yourself. `COMMIT_UNAUTHORISED` / `PUSH_UNAUTHORISED` revoke for the rest of the session.
 - The gate answers "may I", never "should I": commit/push only when the current task actually calls for it. Do not commit or push spontaneously just because the gate is open.
-- `PUSH_AUTHORISED` does NOT imply `COMMIT_AUTHORISED`, and vice versa - the variables never substitute for each other.
+- `PUSH_AUTHORISED` and `COMMIT_AUTHORISED` are independent: neither implies the other.
 - If the hook denies a commit or push, or you are unsure: ask the user.
 
 ### Python
