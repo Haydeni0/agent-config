@@ -11,16 +11,22 @@ Run the complete development cycle for one topic: grill → test-plan → launch
 
 ## On invocation: stage detection
 
-Read the package `decisions.md` first line - `uv run --script <work-package skill dir>/graph.py detect <package dir>` reports it (with `## Outcome`/`## Review findings` presence, live D and open Q counts, plan box counts, and Reviewed markers) as the facts source; the routing judgment stays this skill's. When a `state:` line is present it is authoritative: route to the named stage directly (state `grill` -> case 1, `test-plan` -> case 2, `spec` -> case 3, `plan` -> case 4, `implement` -> case 5, `code-review` -> case 6, `verify-fix` -> stage 8 directly - no legacy case represents it, do not route it to case 6 whose precondition is the opposite, `complete` -> case 8). `verify-fix` is an autonomous-stage resume: pass the gate first, exactly like cases 3-7. A package whose state is a debug value (`root-cause`, `pattern-analysis`,
-`hypothesis`, `implementation`, `resolved`) is a systematic-debugging
-investigation, not a dev-cycle unit: say so and stop - resuming it is that
-skill's job. A package at `state: research` is a research spike in
-progress, not a dev-cycle unit: say so and stop - resuming it is
-research-spike's job. File presence and markers refine within the named stage but
-never override it. One exception: open Q entries pull the state back to `grill` - rewrite the state line to `grill` and resume case 1 - never while the state is `research` (research-spike owns the line until its terminal transition; a spike attached to a grill package holds open Qs throughout). A state value outside the enum, or a malformed state line: say so and stop -
-do not guess a stage and do not fall through to the cases (the lint names the
-allowed values; fix the line first). Absent `state:` line = legacy package:
-use the file-presence cases below. The mapping is not bijective by design: case 7 (fail-marker recovery) refines within `spec`/`plan`, and `verify-fix` is reachable only via the state line.
+Facts come from `uv run --script <work-package skill dir>/graph.py detect <package dir>`. It reports the state line, `## Outcome` and `## Review findings` presence, live D and open Q counts, plan box counts, and Reviewed markers. The routing judgment is this skill's.
+
+Route on the `state:` line in `decisions.md`. The first matching row wins:
+
+| State line | Route |
+|---|---|
+| `research` | Stop. A research spike is in progress; resuming it is research-spike's job. It owns the line until its terminal transition, so its open Qs never pull the state back. |
+| `root-cause`, `pattern-analysis`, `hypothesis`, `implementation`, `resolved` | Stop. This is a systematic-debugging investigation; resuming it is that skill's job. |
+| Any other valid state, with open Q entries | Rewrite the line to `grill` and resume case 1. |
+| `grill`, `test-plan`, `spec`, `plan`, `implement`, `code-review` | Cases 1-6 in that order. Cases 3-6 pass the gate first. |
+| `verify-fix` | Gate, then stage 8. No case represents this state. |
+| `complete` | Case 8. |
+| Absent | Legacy package: use the file-presence cases below. |
+| Outside the enum, or malformed | Stop and name the problem; the lint lists the allowed values. Never guess a stage. |
+
+The state line names the stage. File presence and markers refine within it and never override it. Case 7 (fail-marker recovery) is one such refinement, within `spec` and `plan`.
 
 The cycle unit is a package dir `.agents/work/<slug>/` (slug convention: the work-package skill). Read the target project's `.agents/work/`, first match wins:
 
