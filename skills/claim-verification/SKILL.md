@@ -1,7 +1,7 @@
 ---
 name: claim-verification
 layer: worker
-description: Use when finalising a persisted artifact that asserts facts about the codebase, environment, or work state - a work-package doc, report, spec, README, status file, or PR/Linear post - when sending a terminal completion report claiming work is done (tests pass, bug fixed, pushed, merged), or when relaying a subagent's or peer agent's report - its claims are claims to check, never evidence.
+description: Use when finalising a persisted artifact that asserts facts about the codebase, environment, or work state - a work-package doc, report, spec, README, status file, or PR/Linear post - when sending a completion report that rests on evidence from an earlier turn or from before a compaction (tests pass, bug fixed, pushed, merged), or when relaying a subagent's or peer agent's report - its claims are claims to check, never evidence.
 deps: []
 ---
 
@@ -19,6 +19,8 @@ A **claim-bearing message** is any outgoing text asserting a fact about the code
 - persisted text read as status: a status file, a finalised doc, a PR description, a Linear post.
 
 A **terminal message** is the last word on a piece of work: a completion report, a finalised doc, a PR or Linear post, a final summary to an overseer or the user.
+
+A completion report to the user is exempt when every claim in it rests on tool output read in the same turn, after the last step that could change it. It verifies inline (global Verification Language rule). Evidence from an earlier turn, or from before a compaction, removes the exemption.
 
 ## Procedure
 
