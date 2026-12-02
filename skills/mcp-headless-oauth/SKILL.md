@@ -29,6 +29,7 @@ Pin the callback port so the tunnel is deterministic across retries:
 ```bash
 claude mcp add --transport http --callback-port 8080 my-server https://mcp.example.com/mcp
 # or in add-json: {"type":"http","url":"...","oauth":{"callbackPort":8080}}
+# or export MCP_OAUTH_CALLBACK_PORT=8080
 ```
 
 Then, from the laptop (separate terminal):

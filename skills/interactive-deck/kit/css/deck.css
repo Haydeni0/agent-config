@@ -1,0 +1,195 @@
+/* Deck base: a 1600x900 stage scaled to the window, a header strip, three 500px columns starting
+   at x = 25 / 550 / 1075 separated by 1px rules, overlays, controls and tables.
+   Coordinates are stage pixels: CSS scales the whole stage to the window.
+   Colours and fonts are tokens; a theme overrides them in css/theme.css. */
+
+:root {
+  --black: #000000;
+  --white: #FFFFFF;
+  --grey-050: #FAFAFA;
+  --grey-100: #F2F2F2;
+  --grey-200: #E4E4E4;
+  --light-grey: #D7D7D7;
+  --mid-grey: #767676;
+  --dark-grey: #3D3D3D;
+  --accent: #2F5D8A;
+  --accent-2: #8DB3D9;
+  --accent-bg: #E6EEF6;
+  --contrast: #C8442F;
+  --highlight: #E8B931;
+  --sans: "Helvetica Neue", Arial, sans-serif;
+  --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+  --margin: 25px;
+  --col2: 550px;
+  --col3: 1075px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #1B1B1B; overflow: hidden; }
+body { font-family: var(--sans); color: var(--black); -webkit-font-smoothing: antialiased; }
+
+#stage {
+  position: absolute; left: 50%; top: 50%;
+  width: 1600px; height: 900px;
+  transform-origin: 50% 50%;
+  background: var(--white);
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute; inset: 0;
+  background: var(--white);
+  visibility: hidden; opacity: 0;
+  transition: opacity 180ms ease;
+}
+.slide.active { visibility: visible; opacity: 1; }
+.slide.grey { background: var(--light-grey); }
+.slide.dark { background: var(--dark-grey); color: var(--white); }
+.slide.black { background: var(--black); color: var(--white); }
+
+/* ---------- header strip ---------- */
+.hdr { position: absolute; left: 0; right: 0; top: 0; height: 70px; pointer-events: none; }
+.hdr .sym { position: absolute; left: var(--margin); top: 25px; width: 21px; height: 25px; }
+.hdr .label, .hdr .chapter, .hdr .pg {
+  position: absolute; top: 31px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.hdr .label { left: var(--col2); }
+.hdr .chapter { left: var(--col3); }
+.hdr .pg { right: var(--margin); }
+
+/* ---------- type ---------- */
+h1, h2, h3 { font-weight: 400; margin: 0; }
+.heading { position: absolute; left: var(--margin); top: 92px; font-size: 56px; line-height: 1.05; letter-spacing: -0.02em; }
+.kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mid-grey); }
+.slide.dark .kicker, .slide.black .kicker { color: var(--light-grey); }
+.lede { font-size: 24px; line-height: 1.32; letter-spacing: -0.005em; }
+.body { font-size: 19px; line-height: 1.42; }
+.small { font-size: 15px; line-height: 1.4; }
+.mono { font-family: var(--mono); }
+.muted { color: var(--mid-grey); }
+.accent { color: var(--accent); }
+/* KaTeX also uses the class name "accent" (for \hat, \bar); keep those in the maths colour */
+.katex .accent { color: inherit; }
+.contrast { color: var(--contrast); }
+b, strong { font-weight: 700; }
+p { margin: 0 0 0.6em; }
+ul.points { margin: 0; padding: 0; list-style: none; }
+ul.points li { position: relative; padding-left: 22px; margin-bottom: 0.55em; }
+ul.points li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 10px; height: 1px; background: currentColor; }
+
+/* ---------- grid helpers ---------- */
+.col { position: absolute; }
+.rule-v { position: absolute; width: 1px; background: var(--black); }
+.slide.dark .rule-v, .slide.black .rule-v { background: var(--white); }
+.rule-h { position: absolute; height: 1px; background: var(--black); }
+
+/* ---------- equation block ---------- */
+.eq { font-size: 21px; padding: 14px 0 14px 18px; border-left: 1px solid var(--black); margin: 4px 0 18px; overflow-x: auto; }
+.eq .katex-display { margin: 0; text-align: left; }
+.eq .katex-display > .katex { text-align: left; }
+.eq-note { font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mid-grey); margin-top: 6px; }
+
+/* ---------- figure caption: mono uppercase with a left rule ---------- */
+.figcap { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; display: flex; gap: 8px; align-items: flex-start; }
+.figcap::before { content: ""; width: 1px; align-self: stretch; background: currentColor; flex: none; }
+
+/* ---------- interactive panel ---------- */
+.panel { position: absolute; background: var(--grey-100); }
+.slide.grey .panel { background: var(--white); }
+.panel canvas { position: absolute; display: block; }
+.panel .panel-tag { position: absolute; left: 16px; top: 14px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dark-grey); }
+.controls { position: absolute; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn {
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase;
+  background: transparent; color: var(--black); border: 1px solid var(--black);
+  padding: 7px 11px; cursor: pointer; border-radius: 2px; line-height: 1;
+}
+.btn:hover { background: var(--black); color: var(--white); }
+.btn.on { background: var(--black); color: var(--white); }
+.btn.accent.on { background: var(--accent); border-color: var(--accent); }
+.btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.readout { font-family: var(--mono); font-size: 13px; letter-spacing: 0.02em; }
+.readout td { padding: 2px 14px 2px 0; }
+.readout td:first-child { color: var(--mid-grey); text-transform: uppercase; font-size: 11px; letter-spacing: 0.06em; }
+input[type=range] { accent-color: var(--accent); width: 200px; }
+.slider-row { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; }
+
+/* ---------- footer: citation + tools ---------- */
+.foot { position: absolute; left: var(--margin); right: var(--margin); bottom: 18px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.cite { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; color: var(--dark-grey); max-width: 1000px; line-height: 1.5; }
+.slide.dark .cite, .slide.black .cite { color: var(--light-grey); }
+.cite a { color: inherit; }
+.tools { display: flex; gap: 8px; }
+.tools .btn { font-size: 11px; padding: 6px 9px; }
+.slide.dark .btn, .slide.black .btn { color: var(--white); border-color: var(--white); }
+.slide.dark .btn:hover, .slide.black .btn:hover { background: var(--white); color: var(--black); }
+
+/* ---------- paper figure overlay (shown on the slide when toggled) ---------- */
+.paperfig {
+  position: absolute; inset: 70px var(--margin) 60px var(--margin);
+  background: var(--white); border-top: 1px solid var(--black);
+  display: none; z-index: 20; padding: 22px 0 0;
+}
+.paperfig.open { display: grid; grid-template-columns: 1fr 340px; gap: 32px; }
+.paperfig .imgwrap { position: relative; display: flex; align-items: center; justify-content: center; background: var(--white); min-height: 0; }
+.paperfig img { max-width: 100%; max-height: 700px; object-fit: contain; }
+.paperfig .side { border-left: 1px solid var(--black); padding-left: 22px; overflow-y: auto; }
+.paperfig .side .figcap { margin-bottom: 14px; }
+.paperfig .figtabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.paperfig .missing { font-family: var(--mono); font-size: 13px; color: var(--mid-grey); }
+
+/* ---------- study notes drawer ---------- */
+.notes {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 600px;
+  background: var(--white); color: var(--black); border-top: 1px solid var(--black);
+  transform: translateY(101%); transition: transform 240ms ease; z-index: 30;
+  display: grid; grid-template-columns: 500px 1fr; overflow: hidden;
+}
+.notes.open { transform: translateY(0); }
+.notes .n-left { padding: 26px 25px; border-right: 1px solid var(--black); overflow-y: auto; }
+.notes .n-right { padding: 26px 30px; overflow-y: auto; }
+.notes h3 { font-size: 26px; letter-spacing: -0.01em; margin-bottom: 14px; }
+.notes h4 { font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mid-grey); margin: 18px 0 8px; }
+.notes .body { font-size: 16px; }
+.notes pre { font-family: var(--mono); font-size: 12.5px; line-height: 1.5; background: var(--grey-100); padding: 14px 16px; margin: 0 0 12px; overflow-x: auto; white-space: pre; }
+.notes .close { position: absolute; right: 25px; top: 22px; }
+.notes table.facts { border-collapse: collapse; font-size: 14px; width: 100%; }
+.notes table.facts td { border-top: 1px solid var(--grey-200); padding: 6px 10px 6px 0; vertical-align: top; }
+.notes table.facts td:first-child { font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mid-grey); width: 150px; }
+
+/* ---------- PDF side panel ---------- */
+#pdfpanel {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 980px;
+  background: var(--white); border-left: 1px solid var(--black); z-index: 40;
+  transform: translateX(101%); transition: transform 260ms ease;
+  display: flex; flex-direction: column;
+}
+#pdfpanel.open { transform: translateX(0); }
+#pdfpanel .bar { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--black); gap: 16px; }
+#pdfpanel .bar .title { font-size: 17px; }
+#pdfpanel .bar .links { display: flex; gap: 8px; }
+#pdfpanel iframe { flex: 1; border: 0; width: 100%; background: var(--grey-100); }
+a.btn { text-decoration: none; display: inline-block; }
+
+/* ---------- tables ---------- */
+table.grid { border-collapse: collapse; width: 100%; }
+table.grid th { font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; text-align: left; padding: 0 16px 10px 0; border-bottom: 1px solid var(--black); color: var(--dark-grey); }
+table.grid td { font-size: 17px; line-height: 1.35; padding: 13px 16px 13px 0; border-bottom: 1px solid var(--light-grey); vertical-align: top; }
+table.grid td.m { font-family: var(--mono); font-size: 13px; letter-spacing: 0.02em; }
+
+/* ---------- swatches / legend ---------- */
+.key { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; margin-right: 14px; }
+.key i { width: 10px; height: 10px; display: inline-block; border-radius: 50%; }
+.key i.line { width: 16px; height: 2px; border-radius: 0; }
+
+/* ---------- progress hairline ---------- */
+#progress { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--mid-grey); z-index: 50; transition: width 200ms ease; }
+
+/* ---------- help overlay ---------- */
+#help { position: absolute; right: 25px; bottom: 60px; background: var(--white); border: 1px solid var(--black); padding: 16px 18px; z-index: 60; display: none; font-family: var(--mono); font-size: 12px; line-height: 1.8; color: var(--black); }
+#help.open { display: block; }
+#help kbd { font-family: var(--mono); border: 1px solid var(--mid-grey); padding: 0 5px; border-radius: 2px; margin-right: 6px; }
+
+/* Greek letters and maths inside uppercase mono captions keep their case */
+.nc { text-transform: none; }

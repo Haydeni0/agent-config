@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Helvetica, Arial, sans-serif">
+  <rect width="800" height="450" fill="#FFFFFF"/>
+  <rect x="40" y="40" width="720" height="370" fill="none" stroke="#767676" stroke-dasharray="6 6"/>
+  <text x="400" y="215" text-anchor="middle" font-size="26" fill="#3D3D3D">Placeholder figure</text>
+  <text x="400" y="255" text-anchor="middle" font-size="16" fill="#767676">Replace with a figure extracted from the source paper (see reference/workflow.md)</text>
+</svg>

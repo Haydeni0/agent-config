@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck title</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="css/deck.css">
+<link rel="stylesheet" href="css/slides.css">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<!-- Header label: comes from js/theme.js; add data-label="..." here to override it for this deck. -->
+<div id="stage">
+
+<!-- ===================================================================== COVER -->
+<section class="slide black" id="cover" data-noheader>
+  <div class="cover-label mono"></div>
+  <div class="cover-date mono">| DD.MM.YYYY</div>
+  <div class="cover-title">
+    <h1>Deck title<br>on two lines</h1>
+    <p class="cover-sub">One sentence that says what the audience will understand by the end, in plain words.</p>
+  </div>
+  <div class="cover-rule"></div>
+  <div class="cover-meta mono">
+    <div>Presenter name</div>
+    <div class="muted-light">Scope · sources · interactive notes</div>
+  </div>
+  <div class="cover-keys mono">
+    <span>← → navigate</span><span>F paper figures</span><span>P paper PDF</span><span>N study notes</span><span>? help</span>
+  </div>
+</section>
+
+<!-- ===================================================================== AGENDA -->
+<section class="slide" id="agenda" data-chapter="Overview">
+  <h2 class="heading">Agenda</h2>
+  <ol class="agenda-list">
+    <li data-go="3"><span>01</span><span>Concept and equations</span></li>
+    <li data-go="4"><span>02</span><span>Interactive mechanism</span></li>
+    <li data-go="5"><span>03</span><span>Headline numbers</span></li>
+    <li data-go="7"><span>04</span><span>Results</span></li>
+    <li data-go="8"><span>05</span><span>Takeaways</span></li>
+  </ol>
+</section>
+
+<!-- ===================================================================== CONCEPT: text column + diagram -->
+<section class="slide" id="concept" data-chapter="01 · Concept" data-pdf="../resources/paper.pdf" data-pdf-page="3" data-pdf-title="Author et al. 2026 · Sec. 3 Method (p. 3)" data-arxiv="0000.00000">
+  <h2 class="heading">A heading that states the claim</h2>
+  <div class="col" style="left:25px; top:200px; width:480px;">
+    <p class="lede">One or two sentences of plain-language intuition. Define every term the audience might not know here, on the slide.</p>
+    <ul class="points body" style="margin-top:22px;">
+      <li>A bullet with one claim.</li>
+      <li>A second claim, with its source in the footer.</li>
+    </ul>
+    <div class="eq">$$f(x, y) = \tfrac12\,(A x^2 + B y^2)$$</div>
+    <div class="eq-note">Every symbol defined · A, B = curvatures</div>
+  </div>
+  <div class="rule-v" style="left:537px; top:200px; height:620px;"></div>
+  <div class="col" style="left:550px; top:200px; width:1025px;">
+    <svg class="diagram" viewBox="0 0 1000 300" width="1000" height="300" aria-label="Example block diagram">
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+      <rect x="20" y="110" width="190" height="64" class="d-box"/><text x="115" y="148" class="d-t">Input</text>
+      <rect x="400" y="110" width="190" height="64" class="d-box d-accent"/><text x="495" y="148" class="d-t">Model</text>
+      <circle cx="850" cy="142" r="56" class="d-loss"/><text x="850" y="148" class="d-t">Loss</text>
+      <path d="M210,142 L398,142" class="d-arrow" marker-end="url(#arr)"/>
+      <path d="M590,142 L792,142" class="d-arrow" marker-end="url(#arr)"/>
+      <text x="305" y="130" class="d-m">x</text>
+      <text x="20" y="96" class="d-mono">MONO CAPTIONS ARE UPPERCASE</text>
+    </svg>
+    <div class="catch">
+      <div class="kicker">The catch</div>
+      <p class="lede" style="font-size:22px; margin-top:8px;">A one-sentence tension that motivates the next slide.</p>
+    </div>
+  </div>
+  <div class="paperfig">
+    <div class="imgwrap"><img alt=""></div>
+    <div class="side">
+      <div class="figcap">Fig. 1 · Author et al., 2026</div>
+      <div class="figtabs">
+        <button class="btn" data-fig="figures/example-figure.svg" data-caption="(a) <b>Panel a</b>: what this panel shows, in the paper's words.">(a) Panel</button>
+      </div>
+      <div class="figtext body"></div>
+      <p class="small muted" style="margin-top:16px;">Where the figure comes from (venue, figure number) and what to look at.</p>
+    </div>
+  </div>
+  <div class="notes">
+    <button class="btn close">Close</button>
+    <div class="n-left">
+      <h3>Study notes title</h3>
+      <div class="body"><p>Derivations and precise definitions for readers who want depth. Inline maths: \(\nabla f = (A x, B y)\).</p></div>
+    </div>
+    <div class="n-right">
+      <h4>Facts and sources</h4>
+      <table class="facts">
+        <tr><td>Paper</td><td>A quoted sentence with its section: "..." (Sec. 3).</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="cite">Author et al., "Paper title", Venue 2026, Sec. 3 · <a href="https://arxiv.org/abs/0000.00000" target="_blank">arXiv:0000.00000</a></div>
+    <div class="tools"><button class="btn" data-toggle="fig">Paper figure</button><button class="btn" data-toggle="pdf">Paper PDF</button><button class="btn" data-toggle="notes">Study notes</button></div>
+  </div>
+</section>
+
+<!-- ===================================================================== INTERACTIVE PANEL -->
+<section class="slide" id="example-sim" data-chapter="02 · Mechanism">
+  <h2 class="heading">At small step sizes, momentum wins the narrow valley</h2>
+  <div class="col" style="left:25px; top:200px; width:480px;">
+    <p class="lede">Press Run. Both optimisers start at the same point and use the same step size.</p>
+    <ul class="points body" style="margin-top:22px;">
+      <li>Plain gradient descent crawls along the shallow direction: each step removes only 2% of the remaining distance.</li>
+      <li>Momentum builds up speed along the valley. It overshoots and swings, but reaches a low loss sooner.</li>
+      <li>At a step size of 0.15, plain gradient descent is ahead after 60 steps.</li>
+      <li>Above 0.1, gradient descent zig-zags across the steep direction. Past 0.2 it diverges, since 2 / A = 0.2.</li>
+    </ul>
+  </div>
+  <div class="rule-v" style="left:537px; top:200px; height:620px;"></div>
+  <div class="panel" style="left:550px; top:200px; width:1025px; height:620px;">
+    <div class="panel-tag">Interactive · real gradient steps</div>
+    <canvas class="plot" width="560" height="560" style="left:20px; top:44px;"></canvas>
+    <div class="controls" style="left:610px; top:60px; width:400px;">
+      <button class="btn accent" data-act="run">Run</button>
+      <button class="btn" data-act="reset">Reset</button>
+    </div>
+    <div class="slider-row" style="position:absolute; left:610px; top:120px;">STEP SIZE <input class="lr" type="range" min="0.005" max="0.21" step="0.005" value="0.02"> <span class="lr-val">0.020</span></div>
+    <table class="readout" style="position:absolute; left:610px; top:170px;">
+      <tr><td>loss, GD</td><td class="r-gd">-</td></tr>
+      <tr><td>loss, momentum</td><td class="r-mom">-</td></tr>
+      <tr><td>steps</td><td class="r-steps">0</td></tr>
+    </table>
+  </div>
+  <div class="foot">
+    <div class="cite">Polyak, "Some methods of speeding up the convergence of iteration methods", 1964</div>
+    <div class="tools"></div>
+  </div>
+</section>
+
+<!-- ===================================================================== BIG NUMBERS (grey) -->
+<section class="slide grey" id="numbers" data-chapter="03 · Numbers">
+  <h2 class="heading">Headline numbers</h2>
+  <p class="body" style="position:absolute; left:25px; top:326px; width:460px;">One sentence of context for the numbers. Each number needs a source in its note.</p>
+  <div class="stats">
+    <div class="stat"><div class="kicker">Metric A</div><div class="num">126</div><div class="note">What it measures (Table 1).</div></div>
+    <div class="stat"><div class="kicker">Metric B</div><div class="num">82</div><div class="note">What it measures (Table 2).</div></div>
+    <div class="stat"><div class="kicker">Metric C</div><div class="num">25</div><div class="note">What it measures (Fig. 3).</div></div>
+    <div class="stat"><div class="kicker">Metric D</div><div class="num">461</div><div class="note">What it measures (Sec. 4).</div></div>
+  </div>
+</section>
+
+<!-- ===================================================================== STATEMENT (dark) -->
+<section class="slide dark" id="statement" data-chapter="03 · Numbers">
+  <p class="statement">A single sentence the audience should remember, stated plainly.</p>
+</section>
+
+<!-- ===================================================================== RESULTS TABLE -->
+<section class="slide" id="results" data-chapter="04 · Results">
+  <h2 class="heading">Results, as reported</h2>
+  <div class="col" style="left:25px; top:200px; width:1550px;">
+    <table class="grid results">
+      <thead><tr><th style="width:300px;">Method</th><th>Benchmark A</th><th>Benchmark B</th><th>Benchmark C</th></tr></thead>
+      <tbody>
+        <tr><td>Baseline</td><td class="m">65.0 <span class="sd">± 1.2</span></td><td class="m">40.1</td><td class="m">12.3</td></tr>
+        <tr class="best"><td><b>Proposed</b></td><td class="m">96.4 <span class="sd">± 0.8</span></td><td class="m">52.7</td><td class="m">18.9</td></tr>
+      </tbody>
+    </table>
+    <p class="small muted" style="margin-top:22px;">Numbers copied from Table 1 of the paper. Say what the benchmark measures before the audience reads the numbers.</p>
+  </div>
+  <div class="foot"><div class="cite">Author et al., 2026, Table 1</div><div class="tools"></div></div>
+</section>
+
+<!-- ===================================================================== TAKEAWAYS (black) -->
+<section class="slide black" id="takeaways" data-chapter="05 · Takeaways">
+  <h2 class="heading">Takeaways</h2>
+  <div class="col" style="left:25px; top:200px; width:480px;">
+    <p class="lede">The one-sentence answer to the question the cover posed.</p>
+  </div>
+  <div class="rule-v" style="left:537px; top:200px; height:620px;"></div>
+  <div class="col" style="left:550px; top:200px; width:1025px;">
+    <div class="kicker">Ordered by a stated axis</div>
+    <ol class="ladder">
+      <li><span class="mono">01</span><span><b>First point.</b> Why it matters.</span></li>
+      <li><span class="mono">02</span><span><b>Second point.</b> Why it matters.</span></li>
+      <li><span class="mono">03</span><span><b>Third point.</b> Why it matters.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================================================================== REFERENCES -->
+<section class="slide" id="refs" data-chapter="References">
+  <h2 class="heading">References</h2>
+  <div class="col" style="left:25px; top:190px; width:1550px;">
+    <table class="grid refs">
+      <thead><tr><th style="width:50px;"></th><th>Paper</th><th style="width:200px;">Link</th><th style="width:90px;"></th></tr></thead>
+      <tbody>
+        <tr><td class="m">[1]</td><td>Author, Author. <b>Paper title.</b> Venue 2026.</td><td class="m"><a href="https://arxiv.org/abs/0000.00000" target="_blank">arXiv:0000.00000</a></td><td><button class="btn" data-open-pdf data-pdf="../resources/paper.pdf" data-pdf-page="1" data-pdf-title="Author et al., 2026" data-arxiv="0000.00000">PDF</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================================================================== PDF PANEL -->
+<aside id="pdfpanel" aria-label="Paper PDF">
+  <div class="bar">
+    <div class="title"></div>
+    <div class="links">
+      <a class="btn arxiv" target="_blank" href="#">arXiv page</a>
+      <a class="btn newtab" target="_blank" href="#">Open in new tab</a>
+      <button class="btn close">Close</button>
+    </div>
+  </div>
+  <iframe title="Paper PDF"></iframe>
+</aside>
+<div id="help">
+  <div><kbd>←</kbd><kbd>→</kbd> previous / next slide</div>
+  <div><kbd>F</kbd> paper figures on this slide</div>
+  <div><kbd>P</kbd> open the paper PDF at the method page</div>
+  <div><kbd>N</kbd> study notes</div>
+  <div><kbd>Esc</kbd> close overlays · <kbd>?</kbd> this help</div>
+</div>
+<div id="progress"></div>
+</div>
+
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/katex/auto-render.min.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/canvas.js"></script>
+<script src="js/model.js"></script>
+<script src="js/slides.js"></script>
+<script src="js/deck.js"></script>
+</body>
+</html>

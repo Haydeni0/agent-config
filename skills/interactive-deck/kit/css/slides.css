@@ -1,0 +1,69 @@
+/* Reusable slide layouts: cover, inline SVG diagrams, agenda table, results table, takeaways, references.
+   Deck-specific layout goes at the bottom of this file or inline on the slide. */
+
+/* ---------- cover: black ground, mono label + date, title, meta column, optional logo bottom-left ---------- */
+.cover-label { position: absolute; left: 25px; top: 28px; font-size: 11px; letter-spacing: 0.06em; }
+.cover-date { position: absolute; left: 288px; top: 28px; font-size: 11px; letter-spacing: 0.06em; }
+.cover-title { position: absolute; left: 25px; top: 110px; }
+.cover-title h1 { font-size: 92px; line-height: 1.0; letter-spacing: -0.03em; font-weight: 400; }
+.cover-sub { font-size: 26px; line-height: 1.35; margin-top: 34px; color: var(--light-grey); max-width: 960px; }
+.cover-rule { position: absolute; left: 1075px; top: 110px; width: 1px; height: 560px; background: #FFFFFF; }
+.cover-meta { position: absolute; left: 1088px; top: 110px; font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; line-height: 2; }
+.muted-light { color: #AEAEAE; }
+.cover-keys { position: absolute; left: 1088px; top: 560px; display: flex; flex-direction: column; gap: 6px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #AEAEAE; }
+.cover-logo { position: absolute; left: 25px; bottom: 30px; height: 40px; }
+
+/* ---------- agenda, statement and big-number layouts ---------- */
+/* Agenda: numbered list in column 2, items at x = 672 */
+ol.agenda-list { position: absolute; left: 550px; top: 104px; margin: 0; padding: 0; list-style: none; font-size: 44px; line-height: 51px; letter-spacing: -0.01em; }
+ol.agenda-list li { display: grid; grid-template-columns: 122px auto; cursor: pointer; }
+ol.agenda-list li:hover { color: var(--accent); }
+/* Statement: dark-grey slide, one large sentence with a left rule */
+.statement { position: absolute; left: 25px; top: 267px; width: 950px; padding-left: 12px; border-left: 1px solid currentColor; font-size: 64px; line-height: 72px; letter-spacing: -0.015em; }
+/* Big numbers: up to 4 stat columns from x = 537, each with a left rule and mono caption.
+   A 259px column fits 3 characters at 140px; for longer numbers use 3 stats at --stat-w: 345px. */
+.stats { --stat-w: 259px; position: absolute; left: 537px; top: 326px; display: flex; }
+.stats .stat { width: var(--stat-w); height: 536px; border-left: 1px solid currentColor; padding: 8px 0 0 12px; }
+.stats .stat .kicker { color: inherit; font-size: 11px; }
+.stats .stat .num { font-size: 140px; line-height: 1; letter-spacing: -0.03em; margin-top: 10px; }
+.stats .stat .note { font-size: 15px; line-height: 1.4; margin-top: 18px; max-width: 220px; }
+
+/* ---------- inline SVG diagrams ---------- */
+svg.diagram { display: block; overflow: visible; }
+.d-box { fill: #FFFFFF; stroke: #000; stroke-width: 1; rx: 2; }
+.d-accent { fill: var(--accent-bg); stroke: var(--accent); }
+.d-solid { fill: var(--accent); stroke: var(--accent); }
+.d-loss { fill: #FFFFFF; stroke: var(--contrast); stroke-width: 2; }
+.d-arrow { fill: none; stroke: #000; stroke-width: 1.4; }
+.d-t { font-family: var(--sans); font-size: 18px; text-anchor: middle; fill: #000; }
+.d-m { font-family: var(--mono); font-size: 13px; text-anchor: middle; fill: var(--dark-grey); letter-spacing: 0.02em; }
+.d-mono { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; fill: var(--dark-grey); }
+.d-accent-text { fill: var(--accent); }
+.d-contrast { fill: var(--contrast); }
+.catch { margin-top: 18px; border-top: 1px solid #000; padding-top: 18px; width: 1025px; }
+
+/* ---------- agenda: clickable rows jump to slides via data-go ---------- */
+table.agenda tbody tr { cursor: pointer; }
+table.agenda tbody tr:hover td { background: var(--grey-100); }
+table.agenda td { font-size: 18px; padding-top: 16px; padding-bottom: 16px; }
+.timeline { position: relative; margin-top: 34px; height: 30px; border-top: 1px solid #000; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; }
+.timeline span { position: absolute; top: 10px; white-space: nowrap; }
+.timeline span::before { content: ""; position: absolute; left: 0; top: -15px; width: 1px; height: 10px; background: #000; }
+
+/* ---------- results table ---------- */
+table.results td { font-size: 17px; }
+table.results td.m { font-size: 15px; }
+table.results .sd { color: var(--mid-grey); font-size: 12px; }
+table.results tr.best td { background: var(--accent-bg); }
+
+/* ---------- takeaways ---------- */
+ol.ladder { list-style: none; margin: 16px 0 0; padding: 0; }
+ol.ladder li { font-size: 19px; line-height: 1.35; padding: 13px 0; border-top: 1px solid var(--mid-grey); display: flex; gap: 16px; }
+ol.ladder li .mono { font-size: 12px; color: var(--mid-grey); padding-top: 4px; }
+.slide.black ol.ladder li .mono, .slide.dark ol.ladder li .mono { color: var(--light-grey); }
+
+/* ---------- references ---------- */
+table.refs td { font-size: 17px; }
+table.refs td.m a { color: var(--accent); }
+
+/* ---------- deck-specific ---------- */
